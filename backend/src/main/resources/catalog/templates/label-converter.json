@@ -1,0 +1,43 @@
+{
+  "code": "label-converter",
+  "name": "Converter di etichette autoadesive (Digital BSC del caso di studio)",
+  "sector": "Packaging — etichette autoadesive",
+  "description": "Template ricavato dalla Digital Balanced Scorecard co-progettata con l'azienda del caso di studio (tesi, §4.9 e Fig. 8): 30 KPI, 6 finanziari, 8 cliente, 8 processi, 8 learning & growth. Target concordati nei workshop di dicembre 2025 e gennaio 2026.",
+  "source": "THESIS",
+  "perspectiveWeights": {"FINANCIAL": 0.25, "CUSTOMER": 0.25, "INTERNAL_PROCESS": 0.25, "LEARNING_GROWTH": 0.25},
+  "kpis": [
+    {"code": "ROI",        "target": 12,    "owner": "Proprietà"},
+    {"code": "ROS",        "target": 10,    "owner": "Responsabile amministrativo"},
+    {"code": "EBITDA_M",   "target": 18,    "owner": "Responsabile amministrativo"},
+    {"code": "REV_G",      "target": 8,     "owner": "Proprietà"},
+    {"code": "CCC",        "target": 120,   "owner": "Responsabile amministrativo", "note": "Target di Fig. 8 (≤120 gg); incoerente con i valori di CCC negativi della Tab. 6, vedi docs/METODOLOGIA.md §2.9"},
+    {"code": "DIG_ROI",    "target": 15,    "owner": "Proprietà"},
+
+    {"code": "NPS",        "target": 85,    "owner": "Responsabile commerciale"},
+    {"code": "CSAT",       "target": 4.7,   "owner": "Responsabile commerciale"},
+    {"code": "RETENTION",  "target": 85,    "owner": "Responsabile commerciale"},
+    {"code": "DIG_REV",    "target": 15, "targetMax": 20, "owner": "Responsabile commerciale", "note": "entro 24 mesi dall'attivazione dell'e-commerce"},
+    {"code": "ECOM_CONV",  "target": 3,  "targetMax": 5,  "owner": "Responsabile commerciale"},
+    {"code": "DIG_CLV",    "target": 35000, "owner": "Responsabile commerciale"},
+    {"code": "CAC",        "target": 2500,  "owner": "Responsabile commerciale"},
+    {"code": "REPEAT",     "target": 60,    "owner": "Responsabile commerciale"},
+
+    {"code": "ARTWORK_LT", "target": 10,    "owner": "Responsabile produzione"},
+    {"code": "SCRAP",      "target": 10,    "owner": "Responsabile produzione", "greenFrom": 0.80, "yellowFrom": 0.65, "note": "Soglia calibrata (§4.7): uno scrap al 12% merita riconoscimento, non allarme"},
+    {"code": "DIG_WF",     "target": 75,    "owner": "Responsabile produzione"},
+    {"code": "SYS_INT",    "target": 80,    "owner": "IT"},
+    {"code": "O2D",        "target": 14,    "owner": "Responsabile produzione"},
+    {"code": "OEE",        "target": 75,    "owner": "Responsabile produzione"},
+    {"code": "SUST_MAT",   "target": 70,    "owner": "Responsabile produzione"},
+    {"code": "DIG_ORDER_PROC", "target": 2, "owner": "Responsabile commerciale"},
+
+    {"code": "BI_ADOPT",   "target": 70,    "owner": "IT"},
+    {"code": "CRM_ADOPT",  "target": 85,    "owner": "Responsabile commerciale", "greenFrom": 0.95, "yellowFrom": 0.85, "note": "Soglia severa (§4.7): una bassa adozione del CRM è un gap critico"},
+    {"code": "ECOM_PROF",  "target": 3.5,   "owner": "IT"},
+    {"code": "DIG_COMP",   "target": 3.8,   "owner": "Proprietà"},
+    {"code": "DIG_TRAIN",  "target": 16,    "owner": "Proprietà"},
+    {"code": "DATA_Q",     "target": 85,    "owner": "IT", "note": "85% in §4.9/Fig. 8; 90% nelle Conclusioni"},
+    {"code": "TOOL_SAT",   "target": 4.5,   "owner": "IT"},
+    {"code": "DIG_INNOV",  "target": 3,     "owner": "Proprietà"}
+  ]
+}

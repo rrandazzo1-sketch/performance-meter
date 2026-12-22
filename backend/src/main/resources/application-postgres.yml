@@ -1,0 +1,5 @@
+spring:
+  datasource:
+    url: ${PM_DB_URL:jdbc:postgresql://localhost:5432/performance_meter}
+    username: ${PM_DB_USER:pm}
+    password: ${PM_DB_PASSWORD:pm}

@@ -1,0 +1,59 @@
+# Avvio completo: docker compose up --build   →   http://localhost:3000
+# Credenziali e segreti: copiare .env.example in .env e cambiarli prima di esporre il servizio.
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: performance_meter
+      POSTGRES_USER: ${PM_DB_USER:-pm}
+      POSTGRES_PASSWORD: ${PM_DB_PASSWORD:-pm-dev-password}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d performance_meter"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      SPRING_PROFILES_ACTIVE: postgres
+      PM_DB_URL: jdbc:postgresql://db:5432/performance_meter
+      PM_DB_USER: ${PM_DB_USER:-pm}
+      PM_DB_PASSWORD: ${PM_DB_PASSWORD:-pm-dev-password}
+      PM_DEMO_SEED: ${PM_DEMO_SEED:-true}
+      PM_ADMIN_USER: ${PM_ADMIN_USER:-admin}
+      PM_ADMIN_PASSWORD: ${PM_ADMIN_PASSWORD:-admin-dev}
+      PM_VIEWER_USER: ${PM_VIEWER_USER:-viewer}
+      PM_VIEWER_PASSWORD: ${PM_VIEWER_PASSWORD:-viewer-dev}
+      PM_CORS_ORIGINS: http://localhost:3000
+    ports:
+      - "8080:8080"   # Swagger: http://localhost:8080/swagger-ui.html
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    environment:
+      PM_API_URL: http://backend:8080
+      PM_API_USER: ${PM_ADMIN_USER:-admin}
+      PM_API_PASSWORD: ${PM_ADMIN_PASSWORD:-admin-dev}
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+  # Riaddestramento dei modelli ONNX (non parte con "up"): docker compose --profile training run --rm ml-train
+  ml-train:
+    profiles: ["training"]
+    build: ./ml
+    volumes:
+      - ./ml/models:/ml/models
+
+volumes:
+  pgdata:

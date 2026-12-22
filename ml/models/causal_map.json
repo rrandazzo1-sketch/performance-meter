@@ -1,0 +1,311 @@
+{
+  "_doc": "Strategy map strutturale (Digital BSC). SCELTA DI DESIGN DELL'APP: la tesi definisce la direzione causale L&G -> Processi -> Cliente -> Finanza e i lag 18-36 mesi, NON i coefficienti. I coefficienti sono elasticità annuali plausibili, calibrate perché un'azienda come quella del caso di studio resti nei range osservati nella tesi. Questo file è usato sia dal generatore sintetico (ml/pm_ml/synth.py) sia dal simulatore What-If del backend (propagazione di 1 anno). Unità: frazioni 0-1, eccetto competency (1-5), training_hours (h/anno), order_to_delivery_days (giorni), csat (1-5), dso_days (giorni).",
+  "version": "1.0.0",
+  "features": [
+    {
+      "name": "digital_competency",
+      "group": "competenze",
+      "perspective": "LEARNING_GROWTH",
+      "min": 1.0,
+      "max": 5.0,
+      "label": "Competenza digitale media (1-5)"
+    },
+    {
+      "name": "digital_training_hours",
+      "group": "competenze",
+      "perspective": "LEARNING_GROWTH",
+      "min": 0.0,
+      "max": 60.0,
+      "label": "Ore formazione digitale / dipendente / anno"
+    },
+    {
+      "name": "bi_adoption",
+      "group": "adozione",
+      "perspective": "LEARNING_GROWTH",
+      "min": 0.0,
+      "max": 1.0,
+      "label": "Adozione BI"
+    },
+    {
+      "name": "crm_adoption",
+      "group": "adozione",
+      "perspective": "LEARNING_GROWTH",
+      "min": 0.0,
+      "max": 1.0,
+      "label": "Adozione CRM"
+    },
+    {
+      "name": "data_quality",
+      "group": "dati",
+      "perspective": "LEARNING_GROWTH",
+      "min": 0.3,
+      "max": 1.0,
+      "label": "Qualità dati"
+    },
+    {
+      "name": "systems_integration",
+      "group": "dati",
+      "perspective": "INTERNAL_PROCESS",
+      "min": 0.0,
+      "max": 1.0,
+      "label": "Integrazione sistemi"
+    },
+    {
+      "name": "digital_workflow",
+      "group": "workflow",
+      "perspective": "INTERNAL_PROCESS",
+      "min": 0.0,
+      "max": 1.0,
+      "label": "% job end-to-end digitali"
+    },
+    {
+      "name": "scrap_rate",
+      "group": "efficienza",
+      "perspective": "INTERNAL_PROCESS",
+      "min": 0.01,
+      "max": 0.35,
+      "label": "Scrap rate"
+    },
+    {
+      "name": "oee",
+      "group": "efficienza",
+      "perspective": "INTERNAL_PROCESS",
+      "min": 0.2,
+      "max": 0.95,
+      "label": "OEE"
+    },
+    {
+      "name": "order_to_delivery_days",
+      "group": "efficienza",
+      "perspective": "INTERNAL_PROCESS",
+      "min": 2.0,
+      "max": 45.0,
+      "label": "Order-to-delivery (giorni)"
+    },
+    {
+      "name": "csat",
+      "group": "cliente",
+      "perspective": "CUSTOMER",
+      "min": 1.0,
+      "max": 5.0,
+      "label": "Customer satisfaction (1-5)"
+    },
+    {
+      "name": "retention_rate",
+      "group": "cliente",
+      "perspective": "CUSTOMER",
+      "min": 0.3,
+      "max": 1.0,
+      "label": "Retention rate"
+    },
+    {
+      "name": "digital_revenue_share",
+      "group": "canale",
+      "perspective": "CUSTOMER",
+      "min": 0.0,
+      "max": 0.6,
+      "label": "Quota ricavi digitali"
+    },
+    {
+      "name": "digital_investment_intensity",
+      "group": "investimenti",
+      "perspective": "FINANCIAL",
+      "min": 0.0,
+      "max": 0.1,
+      "label": "Investimenti digitali / ricavi (anno t)"
+    },
+    {
+      "name": "digital_investment_intensity_lag1",
+      "group": "investimenti",
+      "perspective": "FINANCIAL",
+      "min": 0.0,
+      "max": 0.1,
+      "label": "Investimenti digitali / ricavi (anno t-1)"
+    },
+    {
+      "name": "ebitda_margin",
+      "group": "finanza",
+      "perspective": "FINANCIAL",
+      "min": -0.2,
+      "max": 0.45,
+      "label": "EBITDA margin attuale"
+    },
+    {
+      "name": "revenue_growth",
+      "group": "finanza",
+      "perspective": "FINANCIAL",
+      "min": -0.4,
+      "max": 0.6,
+      "label": "Crescita ricavi attuale"
+    },
+    {
+      "name": "dso_days",
+      "group": "finanza",
+      "perspective": "FINANCIAL",
+      "min": 10.0,
+      "max": 250.0,
+      "label": "DSO (giorni)"
+    },
+    {
+      "name": "market_growth",
+      "group": "contesto",
+      "perspective": "CONTEXT",
+      "min": -0.3,
+      "max": 0.3,
+      "label": "Crescita attesa del mercato (esogena)"
+    }
+  ],
+  "groups": {
+    "competenze": "Competenze e formazione digitale",
+    "adozione": "Adozione strumenti (BI, CRM)",
+    "dati": "Qualità dati e integrazione sistemi",
+    "workflow": "Workflow digitale end-to-end",
+    "efficienza": "Efficienza produttiva (scrap, OEE, tempi)",
+    "cliente": "Relazione cliente (soddisfazione, retention)",
+    "canale": "Canale digitale (e-commerce)",
+    "investimenti": "Investimenti digitali (J-curve)",
+    "finanza": "Situazione economico-finanziaria attuale",
+    "contesto": "Contesto di mercato (esogeno)"
+  },
+  "targets": [
+    {
+      "name": "ebitda_margin_next",
+      "label": "EBITDA margin a 12 mesi"
+    },
+    {
+      "name": "ros_next",
+      "label": "ROS a 12 mesi"
+    },
+    {
+      "name": "revenue_growth_next",
+      "label": "Crescita ricavi a 12 mesi"
+    }
+  ],
+  "edges": [
+    {
+      "from": "digital_training_hours",
+      "to": "digital_competency",
+      "coef": 0.02,
+      "pivot_from": 8.0,
+      "note": "+1 h oltre 8h/anno -> +0.02 punti/anno"
+    },
+    {
+      "from": "digital_competency",
+      "to": "bi_adoption",
+      "coef": 0.06,
+      "pivot_from": 3.0
+    },
+    {
+      "from": "digital_competency",
+      "to": "crm_adoption",
+      "coef": 0.05,
+      "pivot_from": 3.0
+    },
+    {
+      "from": "digital_competency",
+      "to": "data_quality",
+      "coef": 0.025,
+      "pivot_from": 3.0
+    },
+    {
+      "from": "data_quality",
+      "to": "bi_adoption",
+      "coef": 0.3,
+      "pivot_from": 0.7
+    },
+    {
+      "from": "systems_integration",
+      "to": "data_quality",
+      "coef": 0.15,
+      "pivot_from": 0.5
+    },
+    {
+      "from": "systems_integration",
+      "to": "digital_workflow",
+      "coef": 0.4,
+      "pivot_from": 0.5
+    },
+    {
+      "from": "digital_workflow",
+      "to": "order_to_delivery_days",
+      "coef": -12.0,
+      "pivot_from": 0.3
+    },
+    {
+      "from": "systems_integration",
+      "to": "scrap_rate",
+      "coef": -0.06,
+      "pivot_from": 0.5
+    },
+    {
+      "from": "digital_competency",
+      "to": "scrap_rate",
+      "coef": -0.015,
+      "pivot_from": 3.0
+    },
+    {
+      "from": "digital_workflow",
+      "to": "oee",
+      "coef": 0.2,
+      "pivot_from": 0.3
+    },
+    {
+      "from": "scrap_rate",
+      "to": "oee",
+      "coef": -0.6,
+      "pivot_from": 0.1
+    },
+    {
+      "from": "oee",
+      "to": "csat",
+      "coef": 1.0,
+      "pivot_from": 0.65
+    },
+    {
+      "from": "order_to_delivery_days",
+      "to": "csat",
+      "coef": -0.025,
+      "pivot_from": 18.0
+    },
+    {
+      "from": "crm_adoption",
+      "to": "retention_rate",
+      "coef": 0.08,
+      "pivot_from": 0.5
+    },
+    {
+      "from": "csat",
+      "to": "retention_rate",
+      "coef": 0.12,
+      "pivot_from": 4.3
+    },
+    {
+      "from": "crm_adoption",
+      "to": "dso_days",
+      "coef": -20.0,
+      "pivot_from": 0.5
+    },
+    {
+      "from": "digital_workflow",
+      "to": "digital_revenue_share",
+      "coef": 0.03,
+      "pivot_from": 0.3
+    }
+  ],
+  "topological_order": [
+    "digital_training_hours",
+    "digital_competency",
+    "systems_integration",
+    "data_quality",
+    "bi_adoption",
+    "crm_adoption",
+    "digital_workflow",
+    "scrap_rate",
+    "order_to_delivery_days",
+    "oee",
+    "csat",
+    "retention_rate",
+    "dso_days",
+    "digital_revenue_share"
+  ]
+}

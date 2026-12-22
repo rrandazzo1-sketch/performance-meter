@@ -1,0 +1,41 @@
+{
+  "code": "generic-manufacturing",
+  "name": "PMI manifatturiera B2B (generale)",
+  "sector": "Manifattura B2B",
+  "description": "Stessa architettura a 4 prospettive della Digital BSC della tesi, con target di partenza generici per PMI manifatturiere (default dell'app, derivati dai benchmark citati nella tesi: EBITDA margin 10-15% per i generalisti, NPS 30-50). Vanno ricalibrati sull'azienda.",
+  "source": "APP_DEFAULT",
+  "perspectiveWeights": {"FINANCIAL": 0.25, "CUSTOMER": 0.25, "INTERNAL_PROCESS": 0.25, "LEARNING_GROWTH": 0.25},
+  "kpis": [
+    {"code": "ROI",        "target": 10},
+    {"code": "ROS",        "target": 8},
+    {"code": "EBITDA_M",   "target": 15},
+    {"code": "REV_G",      "target": 5},
+    {"code": "CCC",        "target": 60},
+    {"code": "DIG_ROI",    "target": 15},
+
+    {"code": "NPS",        "target": 40},
+    {"code": "CSAT",       "target": 4.3},
+    {"code": "RETENTION",  "target": 85},
+    {"code": "DIG_REV",    "target": 10},
+    {"code": "ECOM_CONV",  "target": 3, "targetMax": 5},
+    {"code": "CAC",        "target": 2500},
+    {"code": "REPEAT",     "target": 50},
+
+    {"code": "SCRAP",      "target": 8},
+    {"code": "DIG_WF",     "target": 60},
+    {"code": "SYS_INT",    "target": 70},
+    {"code": "O2D",        "target": 14},
+    {"code": "OEE",        "target": 65},
+    {"code": "SUST_MAT",   "target": 50},
+    {"code": "DIG_ORDER_PROC", "target": 4},
+
+    {"code": "BI_ADOPT",   "target": 60},
+    {"code": "CRM_ADOPT",  "target": 80},
+    {"code": "ECOM_PROF",  "target": 3.5},
+    {"code": "DIG_COMP",   "target": 3.5},
+    {"code": "DIG_TRAIN",  "target": 16},
+    {"code": "DATA_Q",     "target": 85},
+    {"code": "TOOL_SAT",   "target": 4.0},
+    {"code": "DIG_INNOV",  "target": 2}
+  ]
+}

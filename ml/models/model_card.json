@@ -1,0 +1,322 @@
+{
+  "model_version": "20261222122339",
+  "created_at": "2026-12-22T12:23:39.150511+00:00",
+  "algorithm": "modello puntuale con vincoli di monotonia dalla strategy map, scelto per target fra HistGradientBoosting monotono e lineare a segni vincolati (validazione per azienda); intervallo P10-P90 con HGB quantilici monotoni + CQR; export ONNX",
+  "training_data": "panel sintetico (ml/pm_ml/synth.py) calibrato sui benchmark della tesi — NON dati reali",
+  "causal_map_version": "1.0.0",
+  "features": [
+    "digital_competency",
+    "digital_training_hours",
+    "bi_adoption",
+    "crm_adoption",
+    "data_quality",
+    "systems_integration",
+    "digital_workflow",
+    "scrap_rate",
+    "oee",
+    "order_to_delivery_days",
+    "csat",
+    "retention_rate",
+    "digital_revenue_share",
+    "digital_investment_intensity",
+    "digital_investment_intensity_lag1",
+    "ebitda_margin",
+    "revenue_growth",
+    "dso_days",
+    "market_growth"
+  ],
+  "feature_groups": {
+    "digital_competency": "competenze",
+    "digital_training_hours": "competenze",
+    "bi_adoption": "adozione",
+    "crm_adoption": "adozione",
+    "data_quality": "dati",
+    "systems_integration": "dati",
+    "digital_workflow": "workflow",
+    "scrap_rate": "efficienza",
+    "oee": "efficienza",
+    "order_to_delivery_days": "efficienza",
+    "csat": "cliente",
+    "retention_rate": "cliente",
+    "digital_revenue_share": "canale",
+    "digital_investment_intensity": "investimenti",
+    "digital_investment_intensity_lag1": "investimenti",
+    "ebitda_margin": "finanza",
+    "revenue_growth": "finanza",
+    "dso_days": "finanza",
+    "market_growth": "contesto"
+  },
+  "group_labels": {
+    "competenze": "Competenze e formazione digitale",
+    "adozione": "Adozione strumenti (BI, CRM)",
+    "dati": "Qualità dati e integrazione sistemi",
+    "workflow": "Workflow digitale end-to-end",
+    "efficienza": "Efficienza produttiva (scrap, OEE, tempi)",
+    "cliente": "Relazione cliente (soddisfazione, retention)",
+    "canale": "Canale digitale (e-commerce)",
+    "investimenti": "Investimenti digitali (J-curve)",
+    "finanza": "Situazione economico-finanziaria attuale",
+    "contesto": "Contesto di mercato (esogeno)"
+  },
+  "reference_profile": {
+    "digital_competency": 3.69470272877348,
+    "digital_training_hours": 16.097626326875986,
+    "bi_adoption": 0.3998370692464026,
+    "crm_adoption": 0.4841527708918758,
+    "data_quality": 0.7343514780667786,
+    "systems_integration": 0.629864588325398,
+    "digital_workflow": 0.3311083842665995,
+    "scrap_rate": 0.0976101149105554,
+    "oee": 0.6379464825055778,
+    "order_to_delivery_days": 17.834591395229054,
+    "csat": 4.347437382486199,
+    "retention_rate": 0.8303086512675361,
+    "digital_revenue_share": 0.1424055004009055,
+    "digital_investment_intensity": 0.017592938728912724,
+    "digital_investment_intensity_lag1": 0.017671871234788538,
+    "ebitda_margin": 0.17313632517475128,
+    "revenue_growth": 0.0803392138624757,
+    "dso_days": 115.79548287747143,
+    "market_growth": 0.02013656749669663
+  },
+  "n_rows": 6400,
+  "n_companies": 800,
+  "targets": {
+    "ebitda_margin_next": {
+      "files": {
+        "point": "ebitda_margin_next.onnx",
+        "p10": "ebitda_margin_next_p10.onnx",
+        "p90": "ebitda_margin_next_p90.onnx"
+      },
+      "point_model": "linear_mono",
+      "model_selection_cal_mae": {
+        "hgb_mono": 0.01289095160299109,
+        "linear_mono": 0.012466054062346098
+      },
+      "monotone_constraints": {
+        "digital_competency": 1,
+        "digital_training_hours": 1,
+        "bi_adoption": 1,
+        "crm_adoption": 1,
+        "data_quality": 1,
+        "systems_integration": 1,
+        "digital_workflow": 1,
+        "scrap_rate": -1,
+        "oee": 1,
+        "order_to_delivery_days": -1,
+        "csat": 1,
+        "retention_rate": 1,
+        "digital_revenue_share": 1,
+        "digital_investment_intensity": -1,
+        "digital_investment_intensity_lag1": 1,
+        "ebitda_margin": 1,
+        "dso_days": -1,
+        "market_growth": 1
+      },
+      "monotonicity_violations": 0,
+      "interval": {
+        "method": "CQR",
+        "nominal": 0.8,
+        "conformal_offset": 0.003923459606086584
+      },
+      "metrics_group_holdout": {
+        "linear_mono": {
+          "mae": 0.012013586287354019,
+          "rmse": 0.01550793887393327,
+          "r2": 0.9537500429845904
+        },
+        "persistence": {
+          "mae": 0.016440601376580342,
+          "rmse": 0.020721069977964753,
+          "r2": 0.917429003247068
+        },
+        "p10_p90_coverage_raw": 0.7171875,
+        "p10_p90_coverage_cqr": 0.80546875
+      },
+      "metrics_temporal_holdout": {
+        "mae": 0.013145767308468668,
+        "rmse": 0.01672289960229199,
+        "r2": 0.9453631562357784
+      },
+      "onnx_parity_max_abs_diff": 4.22368814645413e-08,
+      "feature_importance": {
+        "ebitda_margin": 0.6394445786508232,
+        "digital_investment_intensity_lag1": 0.13630425393937481,
+        "digital_investment_intensity": 0.07811910755380742,
+        "market_growth": 0.074546850745185,
+        "oee": 0.032414191228268066,
+        "scrap_rate": 0.021995244454794265,
+        "csat": 0.010122581840232535,
+        "retention_rate": 0.005923034140367592,
+        "bi_adoption": 0.0011301574471471393,
+        "digital_competency": 0.0,
+        "digital_training_hours": 0.0,
+        "crm_adoption": 0.0,
+        "data_quality": 0.0,
+        "systems_integration": 0.0,
+        "digital_workflow": 0.0,
+        "order_to_delivery_days": 0.0,
+        "digital_revenue_share": 0.0,
+        "revenue_growth": 0.0,
+        "dso_days": 0.0
+      }
+    },
+    "ros_next": {
+      "files": {
+        "point": "ros_next.onnx",
+        "p10": "ros_next_p10.onnx",
+        "p90": "ros_next_p90.onnx"
+      },
+      "point_model": "linear_mono",
+      "model_selection_cal_mae": {
+        "hgb_mono": 0.01782944187437076,
+        "linear_mono": 0.017709942264245986
+      },
+      "monotone_constraints": {
+        "digital_competency": 1,
+        "digital_training_hours": 1,
+        "bi_adoption": 1,
+        "crm_adoption": 1,
+        "data_quality": 1,
+        "systems_integration": 1,
+        "digital_workflow": 1,
+        "scrap_rate": -1,
+        "oee": 1,
+        "order_to_delivery_days": -1,
+        "csat": 1,
+        "retention_rate": 1,
+        "digital_revenue_share": 1,
+        "digital_investment_intensity": -1,
+        "digital_investment_intensity_lag1": 1,
+        "ebitda_margin": 1,
+        "dso_days": -1,
+        "market_growth": 1
+      },
+      "monotonicity_violations": 0,
+      "interval": {
+        "method": "CQR",
+        "nominal": 0.8,
+        "conformal_offset": 0.0037033930163785605
+      },
+      "metrics_group_holdout": {
+        "linear_mono": {
+          "mae": 0.01740995546622055,
+          "rmse": 0.021775435505952796,
+          "r2": 0.9098834749257143
+        },
+        "persistence": {
+          "mae": 0.02047091859884137,
+          "rmse": 0.02585661342146117,
+          "r2": 0.8729384870037062
+        },
+        "p10_p90_coverage_raw": 0.7078125,
+        "p10_p90_coverage_cqr": 0.775
+      },
+      "metrics_temporal_holdout": {
+        "mae": 0.017930900553416097,
+        "rmse": 0.022388624756219083,
+        "r2": 0.8997333276010047
+      },
+      "onnx_parity_max_abs_diff": 5.6664098579961575e-08,
+      "feature_importance": {
+        "ebitda_margin": 0.6274477232867949,
+        "digital_investment_intensity": 0.11386140515403644,
+        "digital_investment_intensity_lag1": 0.10148072806482787,
+        "market_growth": 0.07578875271516945,
+        "oee": 0.03232287724589539,
+        "scrap_rate": 0.02931045588104425,
+        "order_to_delivery_days": 0.00942248350400949,
+        "bi_adoption": 0.004405620151959129,
+        "retention_rate": 0.003598129292726657,
+        "dso_days": 0.002361824703536489,
+        "digital_competency": 0.0,
+        "digital_training_hours": 0.0,
+        "crm_adoption": 0.0,
+        "data_quality": 0.0,
+        "systems_integration": 0.0,
+        "digital_workflow": 0.0,
+        "csat": 0.0,
+        "digital_revenue_share": 0.0,
+        "revenue_growth": 0.0
+      }
+    },
+    "revenue_growth_next": {
+      "files": {
+        "point": "revenue_growth_next.onnx",
+        "p10": "revenue_growth_next_p10.onnx",
+        "p90": "revenue_growth_next_p90.onnx"
+      },
+      "point_model": "linear_mono",
+      "model_selection_cal_mae": {
+        "hgb_mono": 0.025068780868111505,
+        "linear_mono": 0.02399282794949755
+      },
+      "monotone_constraints": {
+        "digital_competency": 1,
+        "digital_training_hours": 1,
+        "bi_adoption": 1,
+        "crm_adoption": 1,
+        "data_quality": 1,
+        "systems_integration": 1,
+        "digital_workflow": 1,
+        "scrap_rate": -1,
+        "oee": 1,
+        "order_to_delivery_days": -1,
+        "csat": 1,
+        "retention_rate": 1,
+        "digital_revenue_share": 1,
+        "digital_investment_intensity_lag1": 1,
+        "revenue_growth": 1,
+        "dso_days": -1,
+        "market_growth": 1
+      },
+      "monotonicity_violations": 0,
+      "interval": {
+        "method": "CQR",
+        "nominal": 0.8,
+        "conformal_offset": 0.007503595932383581
+      },
+      "metrics_group_holdout": {
+        "linear_mono": {
+          "mae": 0.0236056972992968,
+          "rmse": 0.030531532966258337,
+          "r2": 0.8760114274806792
+        },
+        "persistence": {
+          "mae": 0.05685331131338134,
+          "rmse": 0.07066385886609797,
+          "r2": 0.33583017716445607
+        },
+        "p10_p90_coverage_raw": 0.7328125,
+        "p10_p90_coverage_cqr": 0.81171875
+      },
+      "metrics_temporal_holdout": {
+        "mae": 0.024739524660461854,
+        "rmse": 0.03215629986010031,
+        "r2": 0.8498222630275356
+      },
+      "onnx_parity_max_abs_diff": 1.1820105427773342e-07,
+      "feature_importance": {
+        "market_growth": 0.3123783244102006,
+        "digital_revenue_share": 0.19808252459256687,
+        "retention_rate": 0.18693803307232884,
+        "revenue_growth": 0.13233513168756814,
+        "csat": 0.09221951748621081,
+        "digital_investment_intensity_lag1": 0.0439469935923153,
+        "digital_training_hours": 0.008288615285965,
+        "scrap_rate": 0.008126777182672055,
+        "dso_days": 0.005851561393550878,
+        "systems_integration": 0.005052376752142901,
+        "crm_adoption": 0.003278010529405073,
+        "data_quality": 0.002743459658584006,
+        "bi_adoption": 0.0007586743564894749,
+        "digital_competency": 0.0,
+        "digital_workflow": 0.0,
+        "oee": 0.0,
+        "order_to_delivery_days": 0.0,
+        "digital_investment_intensity": 0.0,
+        "ebitda_margin": 0.0
+      }
+    }
+  }
+}
