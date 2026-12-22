@@ -215,7 +215,8 @@ performance-meter/
 │  ├─ tests/             pytest
 │  └─ models/            *.onnx + model_card.json + causal_map.json  ← letti dal backend (pm.ml.models-dir)
 ├─ frontend/             Next.js 16 (vedi sotto)
-├─ scripts/              dev.ps1 (avvio locale), test-all.ps1 (tutte le verifiche), e2e-smoke.mjs (test end-to-end)
+├─ launcher/             PerformanceMeter.cs (launcher WinForms, .NET Framework 4.x) + icona
+├─ scripts/              dev.ps1 (avvio locale), build-exe.ps1 (pacchetto portabile), test-all.ps1 (tutte le verifiche), e2e-smoke.mjs (test end-to-end)
 ├─ docker-compose.yml    Postgres + backend + frontend (+ ml-train con --profile training)
 └─ backend/              Maven (mvnw), com.performancemeter
    ├─ catalog/           KpiCatalog, TemplateRegistry, Playbook (+ resources/catalog/*.json)
@@ -251,7 +252,10 @@ cd ml; .\.venv\Scripts\python.exe -m pytest -q tests; .\.venv\Scripts\python.exe
 powershell -ExecutionPolicy Bypass -File scripts\dev.ps1        # backend + frontend in due finestre
 powershell -ExecutionPolicy Bypass -File scripts\test-all.ps1   # pytest + JUnit + lint + build + E2E (se lo stack è su)
 docker compose up --build                                       # tutto in container, Postgres incluso
+powershell -ExecutionPolicy Bypass -File scripts\build-exe.ps1  # dist\PerformanceMeter\PerformanceMeter.exe + zip
 ```
+
+**Eseguibile Windows** (`scripts/build-exe.ps1`): jar del backend (librerie native ONNX ridotte a win-x64), frontend Next standalone copiato con robocopy (segue le junction, così il pacchetto resta spostabile), runtime Java da `jlink`, `node.exe`, launcher compilato con il `csc` di .NET Framework. Il launcher ascolta solo su 127.0.0.1 (porte preferite 18080/13000, altrimenti libere), genera a ogni avvio le password fra proxy e backend, tiene H2 e log in `data\` accanto all'exe, mette Java e Node in un Job Object (si chiudono anche se il launcher viene terminato) e consente una sola istanza (la seconda riapre il browser).
 
 **Frontend (Fase 3)** — `frontend/`, Next.js 16.5 (App Router, Cache Components attivi), React 19, Tailwind 4, `motion`, Recharts, lucide-react.
 - `src/app/api/pm/[...path]/route.ts`: **proxy server-side** verso `PM_API_URL` (default `http://localhost:8080`). Aggiunge HTTP Basic (`PM_API_USER`/`PM_API_PASSWORD`, default admin dev), timeout 15 s, errori di rete → ProblemDetail. Il browser non vede le credenziali e non serve CORS.

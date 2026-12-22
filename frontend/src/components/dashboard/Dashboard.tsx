@@ -66,9 +66,11 @@ export function Dashboard() {
       ) : (
         <div className={clsx("grid gap-5 transition-opacity", scorecard.refreshing && "opacity-60")}>
           <div className="grid gap-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1.5fr)]">
-            <GlassCard strong className="flex flex-col gap-6 p-6 sm:flex-row sm:items-center">
+            <GlassCard strong className="@container p-6">
+              {/* layout in base alla larghezza della card, non della finestra: evita il testo schiacciato a ~1000 px */}
+              <div className="flex flex-col items-center gap-6 @[26rem]:flex-row @[26rem]:items-center">
               <ScoreGauge score={sc.overallScore} />
-              <div className="flex-1">
+              <div className="w-full min-w-0 flex-1">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-3">Indice di performance</p>
                 <p className="mt-1 text-[14px] leading-relaxed text-ink-2">
                   Media pesata del raggiungimento dei target nelle 4 prospettive della Digital Balanced Scorecard.
@@ -92,6 +94,7 @@ export function Dashboard() {
                     <Info size={12} /> Copertura dati {fmtNumber(sc.dataCoverage, 0)}% dei KPI attivi
                   </p>
                 )}
+              </div>
               </div>
             </GlassCard>
 

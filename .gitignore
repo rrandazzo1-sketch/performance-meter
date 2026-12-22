@@ -19,3 +19,6 @@ frontend/CLAUDE.md
 docs/tesi.pdf
 docs/tesi-estratto.txt
 docs/figure/
+
+# pacchetto eseguibile (scripts\build-exe.ps1)
+dist/

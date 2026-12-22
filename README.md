@@ -37,14 +37,35 @@ ml/ (Python, solo offline): panel sintetico → training con vincoli di monotoni
 | `backend/` | API REST `/api/v1`, Swagger su `/swagger-ui.html`, test JUnit 5 + Mockito |
 | `frontend/` | Panoramica, Simulatore What-If, Insights e azioni, Dati e configurazione |
 | `ml/` | Generatore del dataset, training, export ONNX, `model_card.json` con le metriche |
-| `scripts/` | Avvio locale, verifica completa, test end-to-end |
+| `launcher/` | Launcher Windows (`PerformanceMeter.exe`) e icona |
+| `scripts/` | Avvio locale, build dell'eseguibile, verifica completa, test end-to-end |
 | `docs/METODOLOGIA.md` | KPI, formule, target, scelte di progetto e discrepanze trovate nella tesi |
 
 ---
 
 ## Avvio
 
-### Opzione 1: Docker (un solo comando)
+### Opzione 1: eseguibile Windows (consigliata per chi usa l'app)
+
+Scarica ed estrai `PerformanceMeter-win-x64.zip`, poi fai doppio clic su **`PerformanceMeter.exe`**.
+Non serve installare Java né Node: un runtime Java ridotto e Node sono inclusi nella cartella.
+Si apre una piccola finestra di controllo e, dopo qualche secondo, il browser su http://127.0.0.1:13000.
+Per fermare l'app basta chiudere la finestra.
+
+- I dati (database e log) restano nella cartella `data` accanto all'eseguibile: per un backup o per spostare l'app copia l'intera cartella.
+- L'app accetta connessioni solo da questo computer. Le password interne fra interfaccia e motore di calcolo sono generate a ogni avvio.
+- Se le porte 13000 o 18080 sono occupate, il launcher ne sceglie altre in automatico.
+
+Per creare il pacchetto dai sorgenti (servono JDK 21 e Node.js):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\build-exe.ps1
+```
+
+Il risultato è in `dist\PerformanceMeter\` e nell'archivio `dist\PerformanceMeter-win-x64.zip` (circa 140 MB).
+Il launcher (`launcher/PerformanceMeter.cs`) è compilato con il compilatore C# incluso in Windows: non richiede SDK aggiuntivi.
+
+### Opzione 2: Docker (un solo comando)
 
 Serve [Docker Desktop](https://www.docker.com/products/docker-desktop/).
 
@@ -56,7 +77,7 @@ docker compose up --build
 Apri http://localhost:3000. Il primo avvio scarica le immagini e compila tutto (qualche minuto).
 I dati restano nel volume `pgdata`; `docker compose down -v` li cancella.
 
-### Opzione 2: locale, da VS Code o Visual Studio
+### Opzione 3: sviluppo, da VS Code o Visual Studio
 
 Requisiti: **JDK 21** (`winget install EclipseAdoptium.Temurin.21.JDK`) e **Node.js 20+**.
 Python serve solo per riaddestrare i modelli: quelli già addestrati sono in `ml/models/`.
